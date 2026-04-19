@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "name": "freefly_alex",
+      "display_name": "Alex",
+      "item_type": "Player",
+      "description": "The mysterious wanderer who started it all",
+      "base_rarity": "Common",
+      "spawn_weight": 1000,
+      "min_points": 0,
+      "tags": ["Early"]
+    },
+    {
+      "name": "freefly_sky_king",
+      "display_name": "Sky King",
+      "item_type": "Player",
+      "description": "Legendary pilot who rules the upper atmosphere",
+      "base_rarity": "Legendary",
+      "spawn_weight": 20,
+      "min_points": 400,
+      "tags": ["Legacy"]
+    },
+    {
+      "name": "freefly_s1_alex",
+      "display_name": "S1 Alex",
+      "item_type": "Seasonal Player",
+      "description": "Alex from Season 1 - Spring Awakening",
+      "base_rarity": "Rare",
+      "spawn_weight": 400,
+      "min_points": 50,
+      "tags": ["Seasonal", "Limited"]
+    },
+    {
+      "name": "freefly_thunder_gods",
+      "display_name": "Thunder Gods",
+      "item_type": "Team",
+      "description": "The legendary team of sky warriors",
+      "base_rarity": "Epic",
+      "spawn_weight": 80,
+      "min_points": 150,
+      "tags": []
+    },
+    {
+      "name": "freefly_fussy_goat",
+      "display_name": "Fussy Goat",
+      "item_type": "Owner",
+      "description": "An extremely rare entity. Only one exists.",
+      "base_rarity": "Mythic",
+      "spawn_weight": 1,
+      "min_points": null,
+      "tags": ["Event Drop", "1-of-1"]
+    },
+    {
+      "name": "freefly_freefly_core",
+      "display_name": "Freefly Core",
+      "item_type": "Season Ball",
+      "description": "The heart of the Freefly universe",
+      "base_rarity": "Exotic",
+      "spawn_weight": 1,
+      "min_points": null,
+      "tags": ["Unique", "Ultra Rare"]
+    }
+  ]
+}

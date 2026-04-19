@@ -1,0 +1,7 @@
+discord.py[voice]==2.3.2
+asyncpg==0.29.0
+redis==5.0.1
+pyyaml==6.0.1
+python-dotenv==1.0.0
+difflib==0.4.0  # built-in, but listed for clarity
+aiofiles==23.2.1
