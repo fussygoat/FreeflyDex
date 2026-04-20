@@ -3,7 +3,7 @@
 # Never commit your actual config.yml with real tokens!
 
 bot:
-  token: "TOKEN HERE"
+  token: ""
   command_prefix: "/"
   activity: "Freefly | /help"
   status: "dnd"  # online, idle, dnd, invisible
