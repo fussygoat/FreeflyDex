@@ -12,12 +12,12 @@ class AdminCommands(commands.Cog):
         self.bot = bot
     
     def is_admin(self, interaction: discord.Interaction) -> bool:
-        """Check if user has admin permissions"""
-        return interaction.user.guild_permissions.administrator
+        """Check if user is bot admin (from config)"""
+        return interaction.user.id in self.bot.config.get('bot', {}).get('admins', [])
     
     def is_owner(self, interaction: discord.Interaction) -> bool:
-        """Check if user is bot owner"""
-        return interaction.user.id == interaction.guild.owner_id
+        """Check if user is bot owner (from config)"""
+        return interaction.user.id in self.bot.config.get('bot', {}).get('owners', [])
     
     @app_commands.command(name="spawn", description="[Admin] Force spawn an item")
     @app_commands.describe(item_name="Name of item to spawn", channel="Channel to spawn in (optional)")

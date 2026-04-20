@@ -7,6 +7,11 @@ bot:
   command_prefix: "/"
   activity: "Freefly | /help"
   status: "dnd"  # online, idle, dnd, invisible
+  owners:
+    - 1061089395198935152  # bot owner's Discord ID
+  admins: [
+    822195448525488219
+  ]  # list of Discord IDs who are bot admins
 
 database:
   postgres:
