@@ -12,8 +12,17 @@ class AdminCommands(commands.Cog):
         self.bot = bot
     
     def is_admin(self, interaction: discord.Interaction) -> bool:
-        """Check if user is bot admin (from config)"""
-        return interaction.user.id in self.bot.config.get('bot', {}).get('admins', [])
+        """Check if user is bot admin (from config or role)"""
+        config = self.bot.config.get('bot', {})
+        if interaction.user.id in config.get('admins', []):
+            return True
+        if interaction.guild:
+            role_id = config.get('admin_role_id')
+            if role_id:
+                member = interaction.guild.get_member(interaction.user.id)
+                if member and any(role.id == role_id for role in member.roles):
+                    return True
+        return False
     
     def is_owner(self, interaction: discord.Interaction) -> bool:
         """Check if user is bot owner (from config)"""

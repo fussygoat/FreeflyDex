@@ -3,15 +3,16 @@
 # Never commit your actual config.yml with real tokens!
 
 bot:
-  token: "" # Don't put token here or else git will cook it
+  token: "" # Don't put token here or else git/discord will cook it
   command_prefix: "/"
   activity: "Freefly | /help"
   status: "dnd"  # online, idle, dnd, invisible
   owners:
-    - 1061089395198935152  # bot owner's Discord ID
+    - 1061089395198935152  # bot owner's Discord ID (fussy goat)
   admins: [
     822195448525488219
   ]  # list of Discord IDs who are bot admins
+  admin_role_id: 1484725040401354864  # Discord role ID that grants bot admin in main server
 
 database:
   postgres:
