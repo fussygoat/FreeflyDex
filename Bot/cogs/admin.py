@@ -75,9 +75,20 @@ class AdminCommands(commands.Cog):
             await interaction.response.send_message("✅ Spawn channel cleared! Items will spawn in random channels.", ephemeral=True)
     
     @app_commands.command(name="createitem", description="[Admin] Create a new item")
+    @app_commands.describe(item_type="Type of item", rarity="Rarity tier")
+    @app_commands.choices(rarity=[
+        app_commands.Choice(name="Common", value="Common"),
+        app_commands.Choice(name="Rare", value="Rare"),
+        app_commands.Choice(name="Very Rare", value="Very Rare"),
+        app_commands.Choice(name="Epic", value="Epic"),
+        app_commands.Choice(name="Legendary", value="Legendary"),
+        app_commands.Choice(name="Heroic", value="Heroic"),
+        app_commands.Choice(name="Mythic", value="Mythic"),
+        app_commands.Choice(name="Exotic", value="Exotic"),
+    ])
     async def create_item(self, interaction: discord.Interaction, 
                           name: str, display_name: str, item_type: str,
-                          rarity: str, spawn_weight: int = 100):
+                          rarity: str):
         """Create a new item template"""
         if not self.is_admin(interaction):
             await interaction.response.send_message("❌ Admin permission required!", ephemeral=True)
@@ -88,10 +99,13 @@ class AdminCommands(commands.Cog):
             await interaction.response.send_message(f"❌ Invalid rarity! Choose from: {', '.join(self.bot.config['rarity']['tiers'].keys())}", ephemeral=True)
             return
         
-        # Validate type
-        if item_type not in self.bot.config['item_types']:
-            await interaction.response.send_message(f"❌ Invalid type! Choose from: {', '.join(self.bot.config['item_types'])}", ephemeral=True)
-            return
+        if rarity in ['Mythic', 'Exotic']:
+            if not self.is_owner(interaction):
+                await interaction.response.send_message("❌ Only the bot owner can create Mythic or Exotic items!", ephemeral=True)
+                return
+        
+        # Get spawn weight from rarity config
+        spawn_weight = self.bot.config['rarity']['tiers'][rarity]['weight']
         
         try:
             item = await self.bot.db.fetchrow(
@@ -106,7 +120,7 @@ class AdminCommands(commands.Cog):
                 description=f"**{display_name}** has been added to the game!",
                 color=0x00ff00
             )
-            embed.add_field(name="ID", value=item['id'], inline=True)
+            embed.add_field(name="ID", value=item[0], inline=True)
             embed.add_field(name="Name", value=name, inline=True)
             embed.add_field(name="Type", value=item_type, inline=True)
             embed.add_field(name="Rarity", value=rarity, inline=True)
@@ -124,16 +138,14 @@ class AdminCommands(commands.Cog):
             await interaction.response.send_message("❌ Admin permission required!", ephemeral=True)
             return
         
-        valid_fields = ['name', 'display_name', 'description', 'base_rarity', 'spawn_weight', 'is_enabled']
+        valid_fields = ['name', 'display_name', 'description', 'base_rarity', 'is_enabled']
         
         if field not in valid_fields:
             await interaction.response.send_message(f"❌ Invalid field! Valid: {', '.join(valid_fields)}", ephemeral=True)
             return
         
         # Convert value types
-        if field == 'spawn_weight':
-            value = int(value)
-        elif field == 'is_enabled':
+        if field == 'is_enabled':
             value = value.lower() == 'true'
         
         try:

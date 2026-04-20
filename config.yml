@@ -6,13 +6,11 @@ bot:
   token: "" # Don't put token here or else git/discord will cook it
   command_prefix: "/"
   activity: "Freefly | /help"
-  status: "dnd"  # online, idle, dnd, invisible
+  status: "dnd" # online, idle, dnd, invisible
   owners:
-    - 1061089395198935152  # bot owner's Discord ID (fussy goat)
-  admins: [
-    822195448525488219
-  ]  # list of Discord IDs who are bot admins
-  admin_role_id: 1484725040401354864  # Discord role ID that grants bot admin in main server
+    - 1061089395198935152 # bot owner's Discord ID (fussy goat)
+  admins: [822195448525488219] # list of Discord IDs who are bot admins
+  admin_role_id: 1484725040401354864 # Discord role ID that grants bot admin in main server
 
 database:
   postgres:
@@ -24,58 +22,50 @@ database:
   redis:
     host: "localhost"
     port: 6379
-    password: ""  # leave empty if no password
+    password: "" # leave empty if no password
     db: 0
 
 spawn:
-  default_channel: null  # null = any channel, or set specific channel ID
-  base_cooldown_seconds: 120  # between spawns
-  despawn_seconds: 120  # 2 minutes
-  hint_seconds: 60  # show hint after 60 seconds
-  catch_cooldown_seconds: 15  # per user
-  multi_spawn_delay_seconds: 3  # between items in multi-spawn
-  
+  default_channel: null # null = any channel, or set specific channel ID
+  base_cooldown_seconds: 120 # between spawns
+  despawn_seconds: 120 # 2 minutes
+  hint_seconds: 60 # show hint after 60 seconds
+  catch_cooldown_seconds: 15 # per user
+  multi_spawn_delay_seconds: 3 # between items in multi-spawn
+
   # Activity meter settings
   activity:
-    min_messages: 5  # minimum messages before spawn chance starts
-    base_chance: 0.02  # 2% base chance per message
-    max_chance: 0.25  # 25% max chance
-    decay_rate: 0.1  # 10% decay per minute of inactivity
+    min_messages: 5 # minimum messages before spawn chance starts
+    base_chance: 0.02 # 2% base chance per message
+    max_chance: 0.25 # 25% max chance
+    decay_rate: 0.1 # 10% decay per minute of inactivity
 
 rarity:
   tiers:
     Common:
       weight: 1000
-      min_points: 0
-      color: 0x95a5a6  # Gray
-    Uncommon:
-      weight: 600
-      min_points: 10
-      color: 0x27ae60  # Green
+      color: 0x95a5a6 # Gray
     Rare:
+      weight: 600
+      color: 0x27ae60 # Green
+    Very Rare:
       weight: 200
-      min_points: 50
-      color: 0x2980b9  # Blue
+      color: 0x2980b9 # Blue
     Epic:
       weight: 80
-      min_points: 150
-      color: 0x8e44ad  # Purple
+      color: 0x8e44ad # Purple
     Legendary:
       weight: 20
-      min_points: 400
-      color: 0xf1c40f  # Gold
+      color: 0xf1c40f # Gold
     Heroic:
       weight: 10
-      min_points: null  # not point-based
-      color: 0xe67e22  # Orange
+      color: 0xe67e22 # Orange
     Mythic:
       weight: 5
-      min_points: null
-      color: 0xe91e63  # Pink
+      color: 0xe91e63 # Pink
     Exotic:
       weight: 1
-      min_points: null
-      color: 0x00ffff  # Cyan
+      color: 0x00ffff # Cyan
 
 variants:
   normal:
@@ -83,21 +73,13 @@ variants:
     emoji: "⚪"
     name: ""
   shiny:
-    weight: 2  # 1/1000 effective (2/1999)
+    weight: 2 # 1/1000 effective (2/1999)
     emoji: "✨"
     name: "Shiny"
   mythical:
-    weight: 1  # 1/2000 effective (1/1999)
+    weight: 1 # 1/2000 effective (1/1999)
     emoji: "🔥"
     name: "Mythical"
-
-item_types:
-  - "Player"
-  - "Seasonal Player"
-  - "Team"
-  - "Season Ball"
-  - "Power"
-  - "Mode"
 
 collections:
   # Collections are defined via commands, but default categories:
@@ -110,11 +92,11 @@ collections:
 
 logging:
   enabled: true
-  webhook_url: null  # optional Discord webhook for logs
+  webhook_url: null # optional Discord webhook for logs
   channels:
-    spawns: null  # channel ID for spawn logs
-    trades: null  # channel ID for trade logs
-    admin: null   # channel ID for admin action logs
+    spawns: null # channel ID for spawn logs
+    trades: null # channel ID for trade logs
+    admin: null # channel ID for admin action logs
 
 economy:
   catch_points_min: 5
@@ -130,4 +112,4 @@ images:
 
 debug:
   enabled: true
-  test_guild_id: 1317578704406315140  # for guild-specific slash commands during testing
+  test_guild_id: 1317578704406315140 # for guild-specific slash commands during testing

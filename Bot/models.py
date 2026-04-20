@@ -38,7 +38,6 @@ class Item:
     spawn_weight: int
     is_craftable: bool
     is_enabled: bool
-    min_points: int
     current_version: int
     display_image_url: Optional[str]
     spawn_image_url: Optional[str]

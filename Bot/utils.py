@@ -42,15 +42,7 @@ def calculate_rarity_from_points(points: int, config: dict) -> str:
     """Calculate rarity tier based on points"""
     tiers = config['rarity']['tiers']
     
-    # Special tiers not based on points
-    if points is None:
-        return 'Common'
-    
-    for tier_name, tier_config in tiers.items():
-        min_points = tier_config.get('min_points')
-        if min_points is not None and points >= min_points:
-            return tier_name
-    
+    # All tiers based on spawn weight
     return 'Common'
 
 def roll_variant(config: dict) -> str:
