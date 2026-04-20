@@ -4,6 +4,10 @@ Freefly Discord Bot - Main Entry Point
 A collectible engagement bot inspired by BallsDex
 """
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+
 import asyncio
 import logging
 import sys
@@ -59,7 +63,7 @@ class FreeflyBot(commands.Bot):
             command_prefix=commands.when_mentioned_or(CONFIG['bot']['command_prefix']),
             intents=intents,
             activity=discord.Game(name=CONFIG['bot']['activity']),
-            status=discord.Status[CONFIG['bot']['status'].upper()]
+            status=discord.Status[CONFIG['bot']['status'].lower()]
         )
         
         self.config = CONFIG
@@ -71,8 +75,8 @@ class FreeflyBot(commands.Bot):
         logger.info("Setting up bot...")
         
         # Initialize database
-        from bot.database import DatabaseManager
-        self.db = DatabaseManager(self.config)
+        from bot.data.simple import SimpleDatabase
+        self.db = SimpleDatabase()
         await self.db.initialize()
         
         # Initialize Redis
@@ -123,7 +127,7 @@ class FreeflyBot(commands.Bot):
         # Set bot status
         await self.change_presence(
             activity=discord.Game(name=self.config['bot']['activity']),
-            status=discord.Status[self.config['bot']['status'].upper()]
+            status=discord.Status[self.config['bot']['status'].lower()]
         )
     
     async def on_command_error(self, ctx, error):
@@ -152,7 +156,7 @@ def main():
     
     try:
         token = CONFIG['bot']['token']
-        if token == "YOUR_BOT_TOKEN_HERE":
+        if token == "":
             logger.error("Please set your bot token in config.yml or .env file!")
             sys.exit(1)
         
