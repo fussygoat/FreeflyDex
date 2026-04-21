@@ -24,7 +24,7 @@ class SimpleDatabase:
         self.cursor.execute('''
             CREATE TABLE IF NOT EXISTS items (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT UNIQUE,
+                name TEXT,
                 display_name TEXT,
                 item_type TEXT,
                 base_rarity TEXT,

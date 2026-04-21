@@ -106,6 +106,14 @@ class AdminCommands(commands.Cog):
         
         # Get spawn weight from rarity config
         spawn_weight = self.bot.config['rarity']['tiers'][rarity]['weight']
+
+        # Get and set next available ID
+        next_id = await self.bot.db.fetchval("SELECT COALESCE(MAX(id), 0) + 1 FROM items")
+        await self.bot.db.execute(
+            "INSERT INTO items (id, name, display_name, item_type, base_rarity, spawn_weight) VALUES (?, ?, ?, ?, ?, ?)",
+            next_id, name, display_name, item_type, rarity, spawn_weight
+        )
+        item = await self.bot.db.fetchrow("SELECT * FROM items WHERE id = ?", next_id)
         
         try:
             item = await self.bot.db.fetchrow(
@@ -329,6 +337,20 @@ class AdminCommands(commands.Cog):
             await interaction.response.send_message(embed=embed, ephemeral=True)
         else:
             await interaction.response.send_message(f"Unknown debug action: {action}", ephemeral=True)
+    
+    @app_commands.command(name="resetdb", description="[Owner] Reset database completely")
+    async def reset_db(self, interaction: discord.Interaction):
+        import os
+        from pathlib import Path
+        
+        await self.bot.db.close()
+        
+        db_path = Path(__file__).parent.parent.parent / "freefly.db"
+        if db_path.exists():
+            os.remove(db_path)
+            await interaction.response.send_message("✅ Database deleted! Stop and restart the bot - IDs will reset to 1.", ephemeral=True)
+        else:
+            await interaction.response.send_message("❌ No database found!", ephemeral=True)
 
 async def setup(bot):
     await bot.add_cog(AdminCommands(bot))
